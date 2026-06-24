@@ -1,0 +1,447 @@
+{
+	"info": {
+		"_postman_id": "839e1074-7d02-4d56-ba0c-525dd565801a",
+		"name": "Smart Clinic Queue Management System",
+		"description": "API requests collection to test authentication, doctor, patient, and queue endpoints.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register Doctor",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Dr. Alice Smith\",\n  \"email\": \"alice@heartcare.com\",\n  \"password\": \"Password123!\",\n  \"specialization\": \"Cardiologist\",\n  \"clinicName\": \"HeartCare Center\",\n  \"avgConsultationTime\": 12\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/auth/register/doctor",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register",
+								"doctor"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register Patient",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@gmail.com\",\n  \"password\": \"Password123!\",\n  \"phone\": \"+1 123-456-7890\"\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/auth/register/patient",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register",
+								"patient"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.success) {",
+									"    pm.environment.set(\"token\", jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"alice@heartcare.com\",\n  \"password\": \"Password123!\"\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/auth/login",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Me Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/auth/me",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Doctor APIs",
+			"item": [
+				{
+					"name": "Get Dashboard Data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/doctor/dashboard",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"doctor",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Call Next Patient",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/doctor/call-next",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"doctor",
+								"call-next"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Emergency Patient",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Sarah Connor\",\n  \"email\": \"sarah@gmail.com\",\n  \"phone\": \"+1 098-765-4321\"\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/doctor/emergency",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"doctor",
+								"emergency"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Toggle Queue State",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isPaused\": true\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/doctor/toggle-queue",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"doctor",
+								"toggle-queue"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Performance Analytics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/doctor/analytics",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"doctor",
+								"analytics"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Patient APIs",
+			"item": [
+				{
+					"name": "Get Available Doctors",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/patient/doctors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"patient",
+								"doctors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Book Token Slot",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"doctorId\": \"DOCTOR_MONGO_ID_HERE\"\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/patient/book",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"patient",
+								"book"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Patient Dashboard Data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/patient/dashboard",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"patient",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Public Live Queue Tracker",
+			"item": [
+				{
+					"name": "Get Searchable Doctors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/queue/doctors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"queue",
+								"doctors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Live Doctor Queue Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/queue/status/DOCTOR_MONGO_ID_HERE",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"queue",
+								"status",
+								"DOCTOR_MONGO_ID_HERE"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"exec": [
+					""
+				],
+				"type": "text/javascript"
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"exec": [
+					""
+				],
+				"type": "text/javascript"
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "host",
+			"value": "http://localhost:5000",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
